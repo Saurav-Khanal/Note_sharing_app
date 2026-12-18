@@ -1,62 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --primary-light: #eef2ff;
+  --primary-soft: #e0e7ff;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #059669;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 4px 14px rgba(16, 24, 40, 0.08);
+  --shadow-lg: 0 12px 32px rgba(79, 70, 229, 0.14);
+}
+
 * {
-  padding: 0;
   margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
-@media (max-width: 600px) {
-  .login-box,
-  .signup-box {
-    width: 100%;
-    padding: 30px 20px;
-  }
-
-  .dash-container,
-  .room-container {
-    padding: 15px;
-  }
-
-  .dash-nav,
-  .room-nav {
-    padding: 12px 15px;
-    flex-direction: column;
-    gap: 10px;
-    align-items: flex-start;
-  }
-  .side-area {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .room-space {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  .search-bar {
-    flex-direction: column;
-  }
-  .Room-name,
-  .note-card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-  }
-  .room-buttons,
-  .note-actions {
-    justify-content: center;
-  }
-  .room-info {
-    align-items: center;
-  }
-  .room-info h2 {
-    font-size: 15px;
-  }
-  .room-info p {
-    font-size: 12px;
-    word-break: keep-all;
-  }
-  .upload-form {
-    width: 100%;
-  }
+html, body, #root {
+  min-height: 100%;
 }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+a { color: inherit; }

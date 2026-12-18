@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import api from "../api/api";
 import "./Dashboard.css";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import RoomCard from "../components/RoomCard";
+
 const Dashboard = () => {
   const navigate = useNavigate();
   const [rooms, setRooms] = useState([]);
@@ -12,7 +15,10 @@ const Dashboard = () => {
   const [showJoin, setShowJoin] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
-  const [error,setError]=useState("");
+  const [error, setError] = useState("");
+  const [loadingRooms, setLoadingRooms] = useState(true);
+  const [searching, setSearching] = useState(false);
+
   useEffect(() => {
     if (!user) {
       navigate("/login");
@@ -24,6 +30,8 @@ const Dashboard = () => {
         setRooms(res.data.rooms);
       } catch (err) {
         console.log(err);
+      } finally {
+        setLoadingRooms(false);
       }
     };
     fetchRooms();
@@ -31,25 +39,27 @@ const Dashboard = () => {
 
   const handleCreateRoom = async () => {
     if (!roomName.trim()) return;
+    setError("");
     try {
       const res = await api.post("/rooms", { name: roomName });
-      setRooms([...rooms,res.data.room]);
+      setRooms([...rooms, res.data.room]);
       setRoomName("");
       setShowCreate(false);
     } catch (err) {
-      console.log(err);
+      setError(err.response?.data?.message || "Failed to create room.");
     }
   };
 
   const handleJoinRoom = async () => {
     if (!joinCode.trim()) return;
-    setError()
+    setError("");
     try {
       const res = await api.post("/rooms/join", { code: joinCode });
       setRooms([...rooms, res.data.room]);
-      setJoinCode(false);
+      setJoinCode("");
+      setShowJoin(false);
     } catch (err) {
-      setError(err.response?.data?.message||"failed to join room");
+      setError(err.response?.data?.message || "Failed to join room.");
     }
   };
 
@@ -59,140 +69,190 @@ const Dashboard = () => {
     navigate("/login");
   };
 
-  const handleSearch = async () => {
-     console.log("Search clicked:", searchQuery);   // ← add this
+  const handleSearch = async (e) => {
+    if (e) e.preventDefault();
     if (!searchQuery.trim()) {
       setSearchResults([]);
       return;
     }
+    setSearching(true);
     try {
       const res = await api.get(`/notes/search?q=${searchQuery}`);
       setSearchResults(res.data.notes);
     } catch (err) {
       console.log(err);
+    } finally {
+      setSearching(false);
     }
   };
 
-  const handleDeleteRoom=async(roomId)=>{
-    if(!window.confirm("Delete this room?")) return;
-    try{
+  const handleDeleteRoom = async (roomId) => {
+    if (!window.confirm("Delete this room?")) return;
+    try {
       await api.delete(`/rooms/${roomId}`);
-      setRooms(rooms.filter((r)=>r._id!==roomId));
-    }catch(err){
+      setRooms(rooms.filter((r) => r._id !== roomId));
+    } catch (err) {
       console.log(err);
     }
-  }
+  };
 
   if (!user) return null;
+
+  const isTeacher = user.role === "teacher";
+
   return (
     <div className="dash-container">
-      <div className="dash-nav">
-        <h1>NotesApp</h1>
-        <div className="side-area">
-          <span>Hi,{user?.name}</span>
-          <button onClick={handleLogout} className="logout-button">
-            Logout
-          </button>
-        </div>
-      </div>
-      <div className="Room-section">
-        <div className="room-space">
-          <h1>My Rooms</h1>
-          {user.role === "teacher" ? (
-            <button
-              className="create-room"
-              onClick={() => setShowCreate(!showCreate)}
-            >
-              + Create Room
-            </button>
+      <Navbar user={user} onLogout={handleLogout} />
+
+      <main className="dash-main">
+        <section className="hero-panel">
+          <div>
+            <span className="hero-eyebrow">Classroom workspace</span>
+            <h2 className="section-heading">
+              {isTeacher ? "Manage your classrooms" : "Your classrooms"}
+            </h2>
+            <p className="hero-sub">
+              {isTeacher
+                ? "Create rooms, share invite codes, and organize notes for your students."
+                : "Join with a code and access all notes shared by your teachers."}
+            </p>
+          </div>
+          <div className="hero-actions">
+            {isTeacher ? (
+              <button
+                className="create-room"
+                onClick={() => {
+                  setShowCreate(true);
+                  setError("");
+                }}
+              >
+                + Create Room
+              </button>
+            ) : (
+              <button
+                className="create-room"
+                onClick={() => {
+                  setShowJoin(true);
+                  setError("");
+                }}
+              >
+                + Join Room
+              </button>
+            )}
+          </div>
+        </section>
+
+        <div className="rooms-grid">
+          {loadingRooms ? (
+            <p className="dash-empty">Loading rooms...</p>
+          ) : rooms.length === 0 ? (
+            <p className="dash-empty">
+              {isTeacher
+                ? "No rooms yet. Create your first classroom."
+                : "No rooms yet. Join a classroom with a code."}
+            </p>
           ) : (
-            <button
-              className="create-room"
-              onClick={() => setShowJoin(!showJoin)}
-            >
-              + Join Room
-            </button>
+            rooms.map((room) => (
+              <RoomCard
+                key={room._id}
+                room={room}
+                isTeacher={isTeacher}
+                onOpen={(id) => navigate(`/room/${id}`)}
+                onDelete={handleDeleteRoom}
+              />
+            ))
           )}
         </div>
 
-        <div className="search-bar">
-          <input
-            className="search-input"
-            placeholder="Search notes..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          <button onClick={handleSearch}>Search</button>
-        </div>
+        <section className="notes-search-panel">
+          <h3 className="panel-title">Search notes across your classrooms</h3>
+          <form className="search-bar" onSubmit={handleSearch}>
+            <input
+              className="search-input"
+              placeholder="Search by title or subject..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search notes"
+            />
+            <button type="submit" disabled={searching}>
+              {searching ? "Searching..." : "Search"}
+            </button>
+          </form>
 
-        {showCreate && user.role === "teacher" && (
-          <div className="input-box">
+          {searchResults.length > 0 && (
+            <div className="search-results">
+              {searchResults.map((note) => (
+                <div className="search-note-row" key={note._id}>
+                  <div>
+                    <h3>{note.title}</h3>
+                    <p>{note.subject}</p>
+                  </div>
+                  <a
+                    href={`${
+                      (
+                        import.meta.env.VITE_API_URL ||
+                        "http://localhost:5000/api"
+                      ).replace("/api", "")
+                    }${note.fileUrl}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View
+                  </a>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+
+      {/* Create Room Modal */}
+      {showCreate && isTeacher && (
+        <div className="modal-overlay" onClick={() => setShowCreate(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3>Create a new room</h3>
             <input
               placeholder="Room name"
               value={roomName}
               onChange={(e) => setRoomName(e.target.value)}
+              autoFocus
             />
-            <button onClick={handleCreateRoom}>Create</button>
+            {error && <p className="dash-error">{error}</p>}
+            <div className="modal-actions">
+              <button className="btn-ghost" onClick={() => setShowCreate(false)}>
+                Cancel
+              </button>
+              <button className="btn-primary" onClick={handleCreateRoom}>
+                Create Room
+              </button>
+            </div>
           </div>
-        )}
+        </div>
+      )}
 
-        {showJoin && user.role === "student" && (
-          <>
-          <div className="input-box">
+      {/* Join Room Modal */}
+      {showJoin && !isTeacher && (
+        <div className="modal-overlay" onClick={() => setShowJoin(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h3>Join a classroom</h3>
             <input
               placeholder="Enter room code"
               value={joinCode}
               onChange={(e) => setJoinCode(e.target.value)}
+              autoFocus
             />
-            <button onClick={handleJoinRoom}>Join</button>
-          </div>
-          {error && <p className="dash-error">{error}</p>}
-          </>
-        )}
-
-        {rooms.map((room) => (
-          <div className="Rooms" key={room._id}>
-            <div className="Room-name">
-              <div className="room-info">
-                <h2>{room.name}</h2>
-                <p>code:{room.code}</p>
-              </div>
-              <div className="room-buttons">
-                <button className="open" onClick={()=>navigate(`/room/${room._id}`)}>
-                open
-                </button>
-              {user.role==="teacher"&&(
-                <button className="delete-btn" onClick={()=>handleDeleteRoom(room._id)}>
-                  Delete
-                </button>
-              )}
-              </div>
+            {error && <p className="dash-error">{error}</p>}
+            <div className="modal-actions">
+              <button className="btn-ghost" onClick={() => setShowJoin(false)}>
+                Cancel
+              </button>
+              <button className="btn-primary" onClick={handleJoinRoom}>
+                Join Room
+              </button>
             </div>
           </div>
-        ))}
-        {
-          searchResults.length>0&&(
-            <div className="search-results">
-              <h3>Search Results</h3>
-              {searchResults.map((note)=>(
-                <div className="note-card" key={note._id}>
-                  <div>
-                    <h3>{note.title}</h3>
-                    <p>{note.subject}</p>
-                    </div>
-                    <a
-                    href={`${(import.meta.env.VITE_API_URL || "http://localhost:5000/api").replace("/api", "")}${note.fileUrl}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    >
-                    View
-                    </a>
-                    </div>
-              ))}
-              </div>
-          )
-        }
-      </div>
+        </div>
+      )}
     </div>
   );
 };
