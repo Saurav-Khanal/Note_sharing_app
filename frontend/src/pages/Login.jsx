@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
 import "./Login.css";
+import ThemeToggle from "../components/ThemeToggle";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -33,6 +34,9 @@ const Login = () => {
 
   return (
     <div className="login-container">
+      <div className="auth-theme-toggle">
+        <ThemeToggle />
+      </div>
       <div className="login-box">
         <div className="login-header">
           <h1>Welcome back</h1>
@@ -69,7 +73,6 @@ const Login = () => {
                 type="button"
                 className="password-toggle"
                 onClick={() => setShowPassword((s) => !s)}
-                aria-label={showPassword ? "Hide password" : "Show password"}
               >
                 {showPassword ? "Hide" : "Show"}
               </button>

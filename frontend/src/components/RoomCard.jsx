@@ -1,6 +1,6 @@
 import React from "react";
 
-const RoomCard = ({ room, isTeacher, onOpen, onDelete }) => {
+const RoomCard = ({ room, isTeacher, onOpen, onDelete, onLeave }) => {
   return (
     <div className="Rooms">
       <div className="room-card-top">
@@ -15,9 +15,14 @@ const RoomCard = ({ room, isTeacher, onOpen, onDelete }) => {
         <button className="open" onClick={() => onOpen(room._id)}>
           Open Room
         </button>
-        {isTeacher && (
+
+        {isTeacher ? (
           <button className="delete-btn" onClick={() => onDelete(room._id)}>
             Delete
+          </button>
+        ) : (
+          <button className="leave-btn" onClick={() => onLeave(room._id)}>
+            Leave
           </button>
         )}
       </div>

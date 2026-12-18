@@ -2,6 +2,7 @@
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
+  overflow-x: hidden;
 }
 
 /* Top Navbar */
@@ -12,9 +13,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 14px 36px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
@@ -22,11 +23,12 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 9px;
   background: linear-gradient(135deg, var(--primary), #6366f1);
   color: #fff;
@@ -35,25 +37,29 @@
   justify-content: center;
   font-weight: 800;
   font-size: 15px;
+  flex-shrink: 0;
 }
 
 .brand {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  color: var(--text) !important;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .side-area {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .user-chip {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .avatar {
@@ -66,6 +72,7 @@
   align-items: center;
   justify-content: center;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .user-meta {
@@ -77,7 +84,8 @@
 .greeting {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--text);
+  color: var(--text) !important;
+  white-space: nowrap;
 }
 
 .role-badge {
@@ -88,18 +96,18 @@
 }
 
 .logout-button {
-  padding: 7px 14px;
-  background: #fff;
-  color: var(--text);
+  padding: 8px 14px;
+  background: var(--surface-2);
+  color: var(--text) !important;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   font-size: 0.85rem;
-  font-weight: 500;
-  transition: 0.15s ease;
+  font-weight: 600;
+  white-space: nowrap;
 }
 .logout-button:hover {
   border-color: var(--primary);
-  color: var(--primary);
+  color: var(--primary) !important;
   background: var(--primary-light);
 }
 
@@ -114,19 +122,24 @@
 .hero-panel {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 20px;
-  padding: 28px 30px;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
   border-radius: 16px;
   background: linear-gradient(135deg, #4f46e5 0%, #6366f1 55%, #818cf8 100%);
-  color: #fff;
+  color: #ffffff;
   margin-bottom: 28px;
   box-shadow: var(--shadow-lg);
 }
 
+.hero-panel > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+
 .hero-eyebrow {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -138,30 +151,34 @@
   font-size: 1.55rem;
   font-weight: 700;
   margin: 0 0 6px;
-  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .hero-sub {
   font-size: 0.92rem;
   opacity: 0.9;
   max-width: 460px;
+  margin: 0;
+}
+
+.hero-actions {
+  flex-shrink: 0;
 }
 
 .create-room {
-  padding: 11px 20px;
-  background: #fff;
-  color: var(--primary-dark);
+  padding: 12px 22px;
+  background: #ffffff;
+  color: #4338ca;
   border: none;
   border-radius: 10px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
   white-space: nowrap;
+  width: auto;
 }
 .create-room:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
 /* Rooms grid */
@@ -191,7 +208,6 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: box-shadow 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
 .Rooms:hover {
   box-shadow: var(--shadow-md);
@@ -219,11 +235,16 @@
   flex-shrink: 0;
 }
 
+.room-info {
+  min-width: 0;
+}
+
 .room-info h2 {
   font-size: 1rem;
   font-weight: 700;
   margin: 0 0 3px;
   color: var(--text);
+  word-break: break-word;
 }
 
 .room-code {
@@ -239,29 +260,47 @@
 
 .room-buttons .open {
   flex: 1;
-  padding: 8px 14px;
+  padding: 9px 14px;
   background: var(--primary);
   color: #fff;
   border: none;
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .room-buttons .open:hover {
   background: var(--primary-dark);
 }
 
 .room-buttons .delete-btn {
-  padding: 8px 14px;
-  background: #fff;
+  padding: 9px 14px;
+  background: var(--surface);
   color: var(--danger);
   border: 1px solid var(--danger-border);
   border-radius: 8px;
   font-size: 0.85rem;
   font-weight: 500;
+  white-space: nowrap;
 }
 .room-buttons .delete-btn:hover {
   background: var(--danger-bg);
+}
+
+.room-buttons .leave-btn {
+  padding: 9px 14px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.room-buttons .leave-btn:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-color: var(--danger-border);
 }
 
 /* Notes search section */
@@ -286,16 +325,18 @@
 
 .search-input {
   flex: 1;
+  min-width: 0;
   padding: 11px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 0.9rem;
+  background: var(--surface-2);
+  color: var(--text);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .search-input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 .search-bar button {
@@ -306,13 +347,10 @@
   border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .search-bar button:hover {
   background: var(--primary-dark);
-}
-.search-bar button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .search-results {
@@ -328,20 +366,27 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: #fafaff;
+  background: var(--surface-2);
+}
+
+.search-note-row > div {
+  min-width: 0;
 }
 
 .search-note-row h3 {
   font-size: 0.92rem;
   font-weight: 600;
   margin: 0 0 2px;
+  word-break: break-word;
 }
 .search-note-row p {
   font-size: 0.8rem;
   color: var(--muted);
+  margin: 0;
 }
 
 .search-note-row a {
@@ -352,17 +397,18 @@
   font-size: 0.82rem;
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 .search-note-row a:hover {
   background: var(--primary);
   color: #fff;
 }
 
-/* Modal */
+/* Modals */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(17, 24, 39, 0.45);
+  background: rgba(17, 24, 39, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -373,10 +419,10 @@
 .modal-card {
   width: 100%;
   max-width: 400px;
-  background: #fff;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 24px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
 }
 
 .modal-card h3 {
@@ -390,12 +436,13 @@
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 0.9rem;
+  background: var(--surface-2);
+  color: var(--text);
   outline: none;
 }
 .modal-card input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
 }
 
 .dash-error {
@@ -410,14 +457,12 @@
   gap: 8px;
   margin-top: 18px;
 }
-
 .btn-ghost {
   padding: 8px 16px;
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 0.85rem;
 }
 .btn-primary {
   padding: 8px 18px;
@@ -425,31 +470,141 @@
   color: #fff;
   border: none;
   border-radius: 8px;
-  font-size: 0.85rem;
   font-weight: 600;
 }
-.btn-primary:hover {
-  background: var(--primary-dark);
-}
 
-/* Responsive */
+/* ================================
+   RESPONSIVE: TABLET & MOBILE
+   ================================ */
 @media (max-width: 768px) {
-  .dash-nav { padding: 12px 18px; }
-  .dash-main { padding: 22px 18px 50px; }
+  .dash-nav {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+
+  .dash-main {
+    padding: 20px 16px 48px;
+  }
+
   .hero-panel {
     flex-direction: column;
-    align-items: flex-start;
-    padding: 22px;
+    align-items: stretch;
+    gap: 16px;
+    padding: 22px 20px;
   }
-  .hero-actions { width: 100%; }
-  .create-room { width: 100%; }
-  .search-bar { flex-direction: column; }
-  .search-bar button { width: 100%; }
-  .user-meta { display: none; }
-  .rooms-grid { grid-template-columns: 1fr; }
+
+  .section-heading {
+    font-size: 1.35rem;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .create-room {
+    width: 100%;
+    text-align: center;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-search-panel {
+    padding: 18px 16px;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar button {
+    width: 100%;
+  }
+
   .search-note-row {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
+    align-items: stretch;
+  }
+
+  .search-note-row a {
+    text-align: center;
+  }
+
+  .user-meta {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dash-nav {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .theme-toggle-btn {
+    padding: 6px 9px;
+    font-size: 0.74rem;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.8rem;
+  }
+
+  .logout-button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+
+  .hero-panel {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+  }
+
+  .section-heading {
+    font-size: 1.2rem;
+  }
+
+  .hero-sub {
+    font-size: 0.85rem;
+  }
+
+  .create-room {
+    padding: 11px 16px;
+    font-size: 0.88rem;
+  }
+
+  .Rooms {
+    padding: 16px;
+  }
+
+  .room-buttons {
+    flex-wrap: wrap;
+  }
+
+  .room-buttons .open {
+    flex-basis: 100%;
+  }
+
+  .room-buttons .leave-btn,
+  .room-buttons .delete-btn {
+    flex: 1;
+    text-align: center;
   }
 }

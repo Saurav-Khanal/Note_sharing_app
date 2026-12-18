@@ -1,4 +1,5 @@
 import React from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = ({ user, onLogout }) => {
   const initial = (user?.name || "U").charAt(0).toUpperCase();
@@ -11,6 +12,8 @@ const Navbar = ({ user, onLogout }) => {
       </div>
 
       <div className="side-area">
+        <ThemeToggle />
+
         <div className="user-chip">
           <span className="avatar">{initial}</span>
           <div className="user-meta">
@@ -18,6 +21,7 @@ const Navbar = ({ user, onLogout }) => {
             <span className="role-badge">{user?.role}</span>
           </div>
         </div>
+
         <button onClick={onLogout} className="logout-button">
           Logout
         </button>

@@ -87,12 +87,29 @@ const Dashboard = () => {
   };
 
   const handleDeleteRoom = async (roomId) => {
-    if (!window.confirm("Delete this room?")) return;
+    if (!window.confirm("Delete this room permanently?")) return;
     try {
       await api.delete(`/rooms/${roomId}`);
       setRooms(rooms.filter((r) => r._id !== roomId));
     } catch (err) {
       console.log(err);
+      alert(err.response?.data?.message || "Failed to delete room");
+    }
+  };
+
+  // NEW: Student leaves a room
+  const handleLeaveRoom = async (roomId) => {
+    if (!window.confirm("Leave this classroom?")) return;
+    try {
+      await api.post(`/rooms/${roomId}/leave`);
+      setRooms(rooms.filter((r) => r._id !== roomId));
+    } catch (err) {
+      console.log(err);
+      // If backend doesn't have /leave yet, tell the user clearly instead of silent fail
+      alert(
+        err.response?.data?.message ||
+          "Leave room endpoint not available on server."
+      );
     }
   };
 
@@ -159,6 +176,7 @@ const Dashboard = () => {
                 isTeacher={isTeacher}
                 onOpen={(id) => navigate(`/room/${id}`)}
                 onDelete={handleDeleteRoom}
+                onLeave={handleLeaveRoom}
               />
             ))
           )}
@@ -206,7 +224,6 @@ const Dashboard = () => {
         </section>
       </main>
 
-      {/* Create Room Modal */}
       {showCreate && isTeacher && (
         <div className="modal-overlay" onClick={() => setShowCreate(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
@@ -230,7 +247,6 @@ const Dashboard = () => {
         </div>
       )}
 
-      {/* Join Room Modal */}
       {showJoin && !isTeacher && (
         <div className="modal-overlay" onClick={() => setShowJoin(false)}>
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>

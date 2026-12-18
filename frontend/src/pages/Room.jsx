@@ -96,7 +96,6 @@ const Room = () => {
 
   return (
     <div className="room-page-wrapper">
-      {/* Top Bar */}
       <header className="room-topbar">
         <div className="room-topbar-left">
           <button className="room-back-btn" onClick={() => navigate("/dashboard")}>
@@ -124,7 +123,6 @@ const Room = () => {
       </header>
 
       <main className="room-main">
-        {/* Upload Panel (Teachers only) */}
         {user?.role === "teacher" && showUpload && (
           <section className="upload-panel">
             <div className="upload-panel-header">
@@ -217,7 +215,6 @@ const Room = () => {
           </section>
         )}
 
-        {/* Controls Bar */}
         <section className="room-controls">
           <div className="search-box">
             <span className="search-icon">⌕</span>
@@ -244,7 +241,6 @@ const Room = () => {
           </div>
         </section>
 
-        {/* Notes Grid / List */}
         {visibleNotes.length === 0 ? (
           <div className="room-empty-card">
             <div className="empty-badge">0 Notes</div>
